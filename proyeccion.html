@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Foro Internacional | Proyección</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body class="proyeccion">
+
+    <div class="fondo-decorativo">
+        <div class="circulo circulo-uno"></div>
+        <div class="circulo circulo-dos"></div>
+        <div class="circulo circulo-tres"></div>
+    </div>
+
+    <header class="encabezado-foro">
+
+        <img
+            id="logoForo"
+            class="logo-foro"
+            src="recursos/logo.png"
+            alt="Logo del foro"
+            onerror="this.hidden=true"
+        >
+
+        <div class="titulo-foro">
+            <p class="subtitulo-superior">
+                I FORO INTERNACIONAL
+            </p>
+
+            <h1>
+                LA MILITARIZACIÓN DEL INDO-PACÍFICO
+            </h1>
+
+            <p class="pregunta-foro">
+                ¿Seguridad colectiva o rivalidad entre potencias?
+            </p>
+        </div>
+
+    </header>
+
+    <!-- Pantalla de bienvenida -->
+
+    <section id="pantallaBienvenida" class="pantalla">
+
+        <div class="mensaje-central">
+            <p class="etiqueta">I FORO INTERNACIONAL</p>
+
+            <h2>Bienvenidos</h2>
+
+            <p>
+                Un espacio de diálogo y análisis internacional
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Pantalla de cada delegación -->
+
+    <section id="pantallaDelegacion" class="pantalla" hidden>
+
+        <div class="contenedor-bandera">
+
+            <canvas
+                id="banderaAnimada"
+                width="1200"
+                height="750"
+                aria-label="Bandera de la delegación">
+            </canvas>
+
+        </div>
+
+        <div class="informacion-delegacion">
+
+            <p class="etiqueta">DELEGACIÓN</p>
+
+            <h2 id="paisProyeccion">
+                Estado Independiente de Papúa Nueva Guinea
+            </h2>
+
+            <p id="cargoProyeccion">
+                Ministra de Relaciones Exteriores
+            </p>
+
+        </div>
+
+        <div class="contenedor-tiempo">
+
+            <p class="etiqueta">
+                TIEMPO DE INTERVENCIÓN
+            </p>
+
+            <div id="tiempoProyeccion" class="tiempo">
+                02:00
+            </div>
+
+            <div id="avisoTiempo" aria-live="polite"></div>
+
+        </div>
+
+        <div class="barra-tiempo">
+            <div id="progresoTiempo"></div>
+        </div>
+
+    </section>
+
+    <!-- Pantalla de clausura -->
+
+    <section id="pantallaClausura" class="pantalla" hidden>
+
+        <div class="mensaje-central">
+
+            <p class="etiqueta">I FORO INTERNACIONAL</p>
+
+            <h2>Gracias por su participación</h2>
+
+            <p>
+                La militarización del Indo-Pacífico
+            </p>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

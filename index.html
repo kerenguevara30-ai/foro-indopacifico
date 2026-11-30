@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foro Internacional | Panel de control</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="administracion">
+
+    <header class="encabezado">
+        <p>I FORO INTERNACIONAL</p>
+        <h1>La militarización del Indo-Pacífico</h1>
+        <p>¿Seguridad colectiva o rivalidad entre potencias?</p>
+    </header>
+
+    <main class="panel">
+
+        <section class="tarjeta">
+            <h2>Control de delegaciones</h2>
+
+            <label for="pais">Seleccionar país</label>
+            <select id="pais"></select>
+
+            <label for="nombreOficial">Nombre oficial del país</label>
+            <input id="nombreOficial" type="text">
+
+            <label for="cargo">Cargo del representante</label>
+            <input id="cargo" type="text"
+                   placeholder="Pendiente de confirmar">
+
+            <label for="bandera">Reemplazar bandera</label>
+            <input id="bandera" type="file"
+                   accept="image/png,image/jpeg,image/svg+xml,image/webp">
+
+            <img id="vistaBandera" alt="Vista previa de la bandera">
+
+            <button id="guardar">Guardar cambios</button>
+        </section>
+
+        <section class="tarjeta">
+            <h2>Tiempo de intervención</h2>
+
+            <div id="cronometro">02:00</div>
+
+            <div class="controles">
+                <button id="iniciar">Iniciar</button>
+                <button id="pausar">Pausar</button>
+                <button id="reiniciar">Reiniciar</button>
+            </div>
+
+            <div class="controles">
+                <button id="anterior">Anterior país</button>
+                <button id="siguiente">Siguiente país</button>
+            </div>
+
+            <button id="abrirProyeccion">
+                Abrir pantalla de proyección
+            </button>
+
+            <button id="bienvenida">Pantalla de bienvenida</button>
+            <button id="clausura">Pantalla de clausura</button>
+        </section>
+
+        <section class="tarjeta">
+            <h2>Personalización visual</h2>
+
+            <label for="tamano">Tamaño de la bandera</label>
+            <input id="tamano" type="range"
+                   min="30" max="65" value="55">
+
+            <label for="intensidad">Intensidad del ondeado</label>
+            <input id="intensidad" type="range"
+                   min="0" max="100" value="45">
+
+            <label for="velocidad">Velocidad del ondeado</label>
+            <input id="velocidad" type="range"
+                   min="0" max="100" value="40">
+        </section>
+
+        <section class="tarjeta">
+            <h2>Respaldo y portabilidad</h2>
+
+            <button id="exportar">
+                Exportar configuración
+            </button>
+
+            <label for="importar">Importar configuración</label>
+            <input id="importar" type="file" accept=".json">
+
+            <p id="estado" role="status">Sistema preparado</p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
