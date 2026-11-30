@@ -53,9 +53,13 @@ const cargos = {
     mh: 'Alta Comisionada de Seguridad - Lineth Moreno'
 };
 
-// Versión del almacenamiento
+// ==========================================
+// ALMACENAMIENTO
+// ==========================================
 
 const STORAGE_KEY = 'foro-config-v2';
+
+const DURACION_PREDETERMINADA = 120;
 
 // ==========================================
 // CONFIGURACIÓN INICIAL
@@ -69,10 +73,27 @@ const defaults = () => ({
         role: cargos[code] || '',
         flag: 'banderas/' + code + '.png'
     })),
+
     size: 55,
     wave: 45,
-    speed: 40
+    speed: 40,
+    duration: DURACION_PREDETERMINADA
 });
+
+// ==========================================
+// VALIDACIÓN DE LA DURACIÓN
+// ==========================================
+
+function validarDuracion(duracion) {
+
+    return Number.isInteger(duracion) &&
+           duracion >= 1 &&
+           duracion <= 5999
+
+        ? duracion
+
+        : DURACION_PREDETERMINADA;
+}
 
 // ==========================================
 // CRONÓMETRO
@@ -117,21 +138,29 @@ if (document.body.classList.contains('administracion')) {
         const saved = localStorage.getItem(STORAGE_KEY);
 
         if (saved) {
-            cfg = JSON.parse(saved);
+
+            cfg = {
+                ...defaults(),
+                ...JSON.parse(saved)
+            };
         }
 
     } catch (e) {}
 
+    cfg.duration = validarDuracion(cfg.duration);
+
     let index = 0;
     let mode = 'welcome';
-    let left = 120000;
+    let left = cfg.duration * 1000;
     let end = 0;
     let popup = null;
     let pending = null;
 
     const status = t => $('estado').textContent = t;
 
-    // Guardar configuración
+    // ======================================
+    // GUARDAR CONFIGURACIÓN
+    // ======================================
 
     function save() {
 
@@ -154,7 +183,9 @@ if (document.body.classList.contains('administracion')) {
         }
     }
 
-    // Estado de la aplicación
+    // ======================================
+    // ESTADO DE LA APLICACIÓN
+    // ======================================
 
     function state() {
 
@@ -164,12 +195,15 @@ if (document.body.classList.contains('administracion')) {
             size: cfg.size,
             wave: cfg.wave,
             speed: cfg.speed,
+            duration: cfg.duration,
             left,
             end
         };
     }
 
-    // Comunicación con la proyección
+    // ======================================
+    // COMUNICACIÓN CON LA PROYECCIÓN
+    // ======================================
 
     function send() {
 
@@ -189,15 +223,25 @@ if (document.body.classList.contains('administracion')) {
         }
     }
 
-    // Reiniciar tiempo
+    // ======================================
+    // REINICIAR TIEMPO
+    // ======================================
 
     function reset() {
 
-        left = 120000;
+        left = cfg.duration * 1000;
+
         end = 0;
+
+        paintTime(
+            $('cronometro'),
+            cfg.duration
+        );
     }
 
-    // Cargar información del país
+    // ======================================
+    // CARGAR INFORMACIÓN DEL PAÍS
+    // ======================================
 
     function load() {
 
@@ -225,7 +269,9 @@ if (document.body.classList.contains('administracion')) {
         }
     }
 
-    // Selector de delegaciones
+    // ======================================
+    // SELECTOR DE DELEGACIONES
+    // ======================================
 
     function options() {
 
@@ -238,7 +284,9 @@ if (document.body.classList.contains('administracion')) {
         load();
     }
 
-    // Seleccionar país
+    // ======================================
+    // SELECCIONAR PAÍS
+    // ======================================
 
     function select(i) {
 
@@ -336,7 +384,9 @@ if (document.body.classList.contains('administracion')) {
         r.readAsDataURL(f);
     };
 
-    // Guardar cambios de la delegación
+    // ======================================
+    // GUARDAR CAMBIOS DE LA DELEGACIÓN
+    // ======================================
 
     $('guardar').onclick = () => {
 
@@ -348,6 +398,7 @@ if (document.body.classList.contains('administracion')) {
         c.role = $('cargo').value.trim();
 
         if (pending) {
+
             c.flag = pending;
         }
 
@@ -386,6 +437,130 @@ if (document.body.classList.contains('administracion')) {
     }
 
     // ======================================
+    // CONFIGURACIÓN DEL TIEMPO PERSONALIZADO
+    // ======================================
+
+    function actualizarCamposTiempo() {
+
+        if ($('minutos') && $('segundos')) {
+
+            $('minutos').value =
+                Math.floor(cfg.duration / 60);
+
+            $('segundos').value =
+                cfg.duration % 60;
+        }
+
+        document.querySelectorAll('[data-minutos]')
+            .forEach(boton => {
+
+                const activo =
+                    Number(boton.dataset.minutos) * 60
+                    === cfg.duration;
+
+                boton.classList.toggle(
+                    'activo',
+                    activo
+                );
+
+                boton.setAttribute(
+                    'aria-pressed',
+                    String(activo)
+                );
+            });
+    }
+
+    function aplicarDuracion(minutos, segundos) {
+
+        if (
+            !Number.isInteger(minutos) ||
+            !Number.isInteger(segundos) ||
+            minutos < 0 ||
+            minutos > 99 ||
+            segundos < 0 ||
+            segundos > 59 ||
+            minutos * 60 + segundos === 0
+        ) {
+
+            status(
+                'Introduce un tiempo válido entre 00:01 y 99:59.'
+            );
+
+            return;
+        }
+
+        cfg.duration = minutos * 60 + segundos;
+
+        reset();
+
+        actualizarCamposTiempo();
+
+        save();
+
+        send();
+    }
+
+    // ======================================
+    // BOTÓN APLICAR TIEMPO
+    // ======================================
+
+    if ($('aplicarTiempo') &&
+        $('minutos') &&
+        $('segundos')) {
+
+        $('aplicarTiempo').onclick = () => {
+
+            if (
+                $('minutos').value.trim() === '' ||
+                $('segundos').value.trim() === ''
+            ) {
+
+                status('Completa los minutos y segundos.');
+
+                return;
+            }
+
+            aplicarDuracion(
+                Number($('minutos').value),
+                Number($('segundos').value)
+            );
+        };
+
+        for (const id of ['minutos', 'segundos']) {
+
+            $(id).addEventListener('keydown', e => {
+
+                if (e.key === 'Enter') {
+
+                    e.preventDefault();
+
+                    $('aplicarTiempo').click();
+                }
+            });
+        }
+    }
+
+    // ======================================
+    // BOTONES DE TIEMPO RÁPIDO
+    // ======================================
+
+    document.querySelectorAll('[data-minutos]')
+        .forEach(boton => {
+
+            boton.onclick = () => {
+
+                aplicarDuracion(
+                    Number(boton.dataset.minutos),
+                    0
+                );
+            };
+        });
+
+    actualizarCamposTiempo();
+
+    reset();
+
+    // ======================================
     // CONTROLES DEL CRONÓMETRO
     // ======================================
 
@@ -412,6 +587,11 @@ if (document.body.classList.contains('administracion')) {
 
             end = 0;
         }
+
+        paintTime(
+            $('cronometro'),
+            remaining(state())
+        );
 
         send();
     };
@@ -558,13 +738,20 @@ if (document.body.classList.contains('administracion')) {
                 throw Error();
             }
 
-            cfg = c;
+            cfg = {
+                ...defaults(),
+                ...c
+            };
+
+            cfg.duration = validarDuracion(cfg.duration);
 
             index = 0;
 
             reset();
 
             options();
+
+            actualizarCamposTiempo();
 
             save();
 
@@ -580,7 +767,9 @@ if (document.body.classList.contains('administracion')) {
         $('importar').value = '';
     };
 
-    // Actualización automática
+    // ======================================
+    // ACTUALIZACIÓN AUTOMÁTICA
+    // ======================================
 
     setInterval(() => {
 
@@ -612,7 +801,8 @@ if (document.body.classList.contains('administracion')) {
         size: 55,
         wave: 45,
         speed: 40,
-        left: 120000,
+        duration: DURACION_PREDETERMINADA,
+        left: DURACION_PREDETERMINADA * 1000,
         end: 0
     };
 
@@ -624,7 +814,9 @@ if (document.body.classList.contains('administracion')) {
 
     const ctx = canvas.getContext('2d');
 
-    // Aplicar información recibida
+    // ======================================
+    // APLICAR INFORMACIÓN RECIBIDA
+    // ======================================
 
     function apply() {
 
@@ -671,7 +863,9 @@ if (document.body.classList.contains('administracion')) {
         }
     }
 
-    // Recibir información del panel
+    // ======================================
+    // RECIBIR INFORMACIÓN DEL PANEL
+    // ======================================
 
     window.addEventListener('message', e => {
 
@@ -682,7 +876,11 @@ if (document.body.classList.contains('administracion')) {
 
             s = e.data.state;
 
+            s.duration = validarDuracion(s.duration);
+
             apply();
+
+            actualizarCronometroProyeccion();
         }
     });
 
@@ -699,7 +897,7 @@ if (document.body.classList.contains('administracion')) {
     // ACTUALIZACIÓN DEL CRONÓMETRO
     // ======================================
 
-    setInterval(() => {
+    function actualizarCronometroProyeccion() {
 
         const n = remaining(s);
 
@@ -708,8 +906,23 @@ if (document.body.classList.contains('administracion')) {
             n
         );
 
+        const duracion = validarDuracion(s.duration);
+
+        const restanteMs = Math.max(
+            0,
+            s.end ? s.end - Date.now() : s.left
+        );
+
+        const porcentaje = Math.min(
+            100,
+            Math.max(
+                0,
+                restanteMs / (duracion * 1000) * 100
+            )
+        );
+
         $('progresoTiempo').style.width =
-            (n / 120 * 100) + '%';
+            porcentaje + '%';
 
         $('progresoTiempo').style.background =
             n === 0
@@ -722,8 +935,14 @@ if (document.body.classList.contains('administracion')) {
             n === 0
                 ? 'TIEMPO AGOTADO'
                 : '';
+    }
 
-    }, 100);
+    setInterval(
+        actualizarCronometroProyeccion,
+        100
+    );
+
+    actualizarCronometroProyeccion();
 
     // ======================================
     // ANIMACIÓN DE LA BANDERA
