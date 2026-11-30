@@ -658,3 +658,34 @@ button:disabled {
     filter: none;
     transform: scale(1.15);
 }
+
+/* TAMAÑO Y POSICION DEL LOGO */
+
+.proyeccion .encabezado-foro {
+    position: relative;
+    flex: 0 0 35vh;
+    grid-template-columns: 26vw 1fr 26vw;
+}
+
+.proyeccion .logo-foro {
+    position: absolute;
+
+    top: 25px;
+    left: 40px;
+
+    width: 300px;
+    height: 300px;
+
+    max-width: 24vw;
+    max-height: 32vh;
+
+    object-fit: contain;
+    object-position: top left;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    transform: none;
+    filter: none;
+}
