@@ -638,3 +638,23 @@ button:disabled {
     background: transparent;
     filter: none;
 }
+
+
+
+/* AMPLIACION DEL LOGO DEL FORO */
+
+.proyeccion .encabezado-foro {
+    flex: 0 0 33vh;
+    grid-template-columns: 26vw 1fr 26vw;
+}
+
+.proyeccion .logo-foro {
+    width: min(25vw, 360px);
+    max-height: 31vh;
+    height: auto;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    filter: none;
+    transform: scale(1.15);
+}
