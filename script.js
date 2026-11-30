@@ -41,7 +41,7 @@ const cargos = {
     lk: '',
     tw: '',
     kr: 'Ministra de Asuntos Exteriores - Ana Velásquez',
-    sg: 'Ministra de Asuntos Exteriores',
+    sg: 'Ministra de Asuntos Exteriores - Keren Guevara',
     au: '',
     ph: 'Secretario de Relaciones Exteriores - Ubaldo Ábrego',
     ws: 'Primera Ministra - Yelenys Madrid',
@@ -50,7 +50,7 @@ const cargos = {
     fj: '',
     pg: 'Ministra de Relaciones Exteriores - Karol Visuette',
     jp: '',
-    mh: ''
+    mh: 'Alta Comisionada de Seguridad - Lineth Moreno'
 };
 
 // Versión del almacenamiento
