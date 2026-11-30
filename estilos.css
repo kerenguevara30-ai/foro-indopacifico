@@ -722,3 +722,14 @@ button:disabled {
     border-radius: 0;
 }
 
+
+/* REDUCCION DEL LOGO DEL FORO */
+
+img[src="recursos/logo.png"] {
+    width: 220px !important;
+    height: auto !important;
+    max-width: 220px !important;
+    max-height: 240px !important;
+    object-fit: contain !important;
+    transform: none !important;
+}
