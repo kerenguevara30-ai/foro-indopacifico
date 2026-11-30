@@ -689,3 +689,36 @@ button:disabled {
     transform: none;
     filter: none;
 }
+
+
+
+/* POSICION DEFINITIVA DEL LOGO */
+
+.proyeccion .encabezado-foro {
+    position: relative;
+    flex: 0 0 40vh;
+}
+
+.proyeccion #logoForo {
+    position: absolute !important;
+
+    top: 20px !important;
+    left: 30px !important;
+
+    width: 310px !important;
+    height: 310px !important;
+
+    max-width: 25vw !important;
+    max-height: 36vh !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: contain;
+    object-position: top left;
+
+    transform: none !important;
+    background: transparent;
+    border-radius: 0;
+}
+
