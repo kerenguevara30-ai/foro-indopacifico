@@ -733,3 +733,52 @@ img[src="recursos/logo.png"] {
     object-fit: contain !important;
     transform: none !important;
 }
+
+
+
+/* CORRECCION DE LA PANTALLA DE PROYECCION */
+
+.proyeccion .encabezado-foro {
+    flex: 0 0 28vh !important;
+    grid-template-columns: 23vw 1fr 23vw;
+}
+
+.proyeccion #logoForo {
+    position: absolute !important;
+    top: 15px !important;
+    left: 30px !important;
+    width: 220px !important;
+    height: auto !important;
+    max-width: 20vw !important;
+    max-height: 25vh !important;
+    object-fit: contain !important;
+    transform: none !important;
+}
+
+.proyeccion #pantallaDelegacion {
+    min-height: 0;
+    justify-content: space-evenly;
+    padding-bottom: 3vh;
+}
+
+.proyeccion .contenedor-bandera {
+    height: 30vh !important;
+}
+
+.proyeccion .informacion-delegacion {
+    padding: 0;
+}
+
+.proyeccion .contenedor-tiempo {
+    margin-top: 0 !important;
+    margin-bottom: 1vh !important;
+}
+
+.proyeccion #tiempoProyeccion {
+    font-size: min(8vw, 12vh) !important;
+    line-height: 1 !important;
+}
+
+.proyeccion .barra-tiempo {
+    bottom: 1vh;
+}
