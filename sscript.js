@@ -3,7 +3,9 @@
 
 const $ = id => document.getElementById(id);
 
-// 18 delegaciones del foro
+// ==========================================
+// 18 DELEGACIONES DEL FORO
+// ==========================================
 
 const lista = [
     ['Tailandia', 'Reino de Tailandia', 'th'],
@@ -26,16 +28,45 @@ const lista = [
     ['Islas Marshall', 'República de las Islas Marshall', 'mh']
 ];
 
-// Configuración inicial
+// ==========================================
+// CARGOS Y REPRESENTANTES
+// ==========================================
+
+const cargos = {
+    th: 'Primer Ministro - Manuel Barrios',
+    in: 'Ministra de Asuntos Exteriores - Allyson Chavarría',
+    nz: 'Ministra de Asuntos Exteriores - Ismari Magallón',
+    pw: '',
+    cn: '',
+    lk: '',
+    tw: '',
+    kr: 'Ministra de Asuntos Exteriores - Ana Velásquez',
+    sg: 'Ministra de Asuntos Exteriores',
+    au: '',
+    ph: 'Secretario de Relaciones Exteriores - Ubaldo Ábrego',
+    ws: 'Primera Ministra - Yelenys Madrid',
+    bt: 'Jefa de Estado (Reina) - Melanie Hidalgo',
+    id: 'Ministra de Relaciones Exteriores - Gabriela Castillo',
+    fj: '',
+    pg: 'Ministra de Relaciones Exteriores - Karol Visuette',
+    jp: '',
+    mh: ''
+};
+
+// Versión del almacenamiento
+
+const STORAGE_KEY = 'foro-config-v2';
+
+// ==========================================
+// CONFIGURACIÓN INICIAL
+// ==========================================
 
 const defaults = () => ({
     countries: lista.map(([short, name, code]) => ({
         short,
         name,
         code,
-        role: code === 'pg'
-            ? 'Ministra de Relaciones Exteriores'
-            : '',
+        role: cargos[code] || '',
         flag: 'banderas/' + code + '.png'
     })),
     size: 55,
@@ -43,7 +74,9 @@ const defaults = () => ({
     speed: 40
 });
 
-// Cronómetro
+// ==========================================
+// CRONÓMETRO
+// ==========================================
 
 const format = n =>
     `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
@@ -57,6 +90,7 @@ const remaining = s =>
     );
 
 function paintTime(el, n) {
+
     el.textContent = format(n);
 
     el.classList.toggle(
@@ -64,18 +98,28 @@ function paintTime(el, n) {
         n > 0 && n <= 30
     );
 
-    el.classList.toggle('agotado', n === 0);
+    el.classList.toggle(
+        'agotado',
+        n === 0
+    );
 }
 
+// ==========================================
 // PANEL DE ADMINISTRACIÓN
+// ==========================================
 
 if (document.body.classList.contains('administracion')) {
 
     let cfg = defaults();
 
     try {
-        const saved = localStorage.getItem('foro-config-v1');
-        if (saved) cfg = JSON.parse(saved);
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+            cfg = JSON.parse(saved);
+        }
+
     } catch (e) {}
 
     let index = 0;
@@ -87,21 +131,33 @@ if (document.body.classList.contains('administracion')) {
 
     const status = t => $('estado').textContent = t;
 
+    // Guardar configuración
+
     function save() {
+
         try {
+
             localStorage.setItem(
-                'foro-config-v1',
+                STORAGE_KEY,
                 JSON.stringify(cfg)
             );
 
-            status('Configuración guardada. Exporta una copia para trasladarla.');
+            status(
+                'Configuración guardada. Exporta una copia para trasladarla.'
+            );
 
         } catch (e) {
-            status('No se pudo guardar en el navegador. Exporta la configuración.');
+
+            status(
+                'No se pudo guardar en el navegador. Exporta la configuración.'
+            );
         }
     }
 
+    // Estado de la aplicación
+
     function state() {
+
         return {
             mode,
             country: cfg.countries[index],
@@ -113,31 +169,48 @@ if (document.body.classList.contains('administracion')) {
         };
     }
 
+    // Comunicación con la proyección
+
     function send() {
+
         if (popup && !popup.closed) {
+
             try {
+
                 popup.postMessage({
                     type: 'foro-state',
                     state: state()
                 }, '*');
+
             } catch (e) {
+
                 status('Vuelve a abrir la proyección.');
             }
         }
     }
 
+    // Reiniciar tiempo
+
     function reset() {
+
         left = 120000;
         end = 0;
     }
 
+    // Cargar información del país
+
     function load() {
+
         const c = cfg.countries[index];
 
         $('pais').value = index;
+
         $('nombreOficial').value = c.name;
+
         $('cargo').value = c.role;
+
         $('vistaBandera').src = c.flag;
+
         $('bandera').value = '';
 
         pending = null;
@@ -147,11 +220,15 @@ if (document.body.classList.contains('administracion')) {
             ['intensidad', 'wave'],
             ['velocidad', 'speed']
         ]) {
+
             $(id).value = cfg[k];
         }
     }
 
+    // Selector de delegaciones
+
     function options() {
+
         $('pais').replaceChildren(
             ...cfg.countries.map(
                 (c, i) => new Option(c.short, i)
@@ -161,15 +238,24 @@ if (document.body.classList.contains('administracion')) {
         load();
     }
 
+    // Seleccionar país
+
     function select(i) {
+
         index = (i + cfg.countries.length)
             % cfg.countries.length;
 
         reset();
+
         mode = 'country';
+
         load();
+
         send();
     }
+
+    $('vistaBandera').onerror = () =>
+        status('Falta cargar la imagen de esta bandera.');
 
     options();
 
@@ -182,10 +268,9 @@ if (document.body.classList.contains('administracion')) {
     $('siguiente').onclick = () =>
         select(index + 1);
 
-    // Carga y edición de banderas
-
-    $('vistaBandera').onerror = () =>
-        status('Falta cargar la imagen de esta bandera.');
+    // ======================================
+    // CARGA Y EDICIÓN DE BANDERAS
+    // ======================================
 
     $('bandera').onchange = () => {
 
@@ -194,6 +279,7 @@ if (document.body.classList.contains('administracion')) {
         if (!f) return;
 
         const selected = index;
+
         const r = new FileReader();
 
         r.onload = () => {
@@ -225,14 +311,20 @@ if (document.body.classList.contains('administracion')) {
                 );
 
                 c.getContext('2d').drawImage(
-                    im, 0, 0, c.width, c.height
+                    im,
+                    0,
+                    0,
+                    c.width,
+                    c.height
                 );
 
                 pending = c.toDataURL('image/png');
 
                 $('vistaBandera').src = pending;
 
-                status('Bandera cargada. Pulsa Guardar cambios.');
+                status(
+                    'Bandera cargada. Pulsa Guardar cambios.'
+                );
             };
 
             im.onerror = () =>
@@ -244,6 +336,8 @@ if (document.body.classList.contains('administracion')) {
         r.readAsDataURL(f);
     };
 
+    // Guardar cambios de la delegación
+
     $('guardar').onclick = () => {
 
         const c = cfg.countries[index];
@@ -253,23 +347,31 @@ if (document.body.classList.contains('administracion')) {
 
         c.role = $('cargo').value.trim();
 
-        if (pending) c.flag = pending;
+        if (pending) {
+            c.flag = pending;
+        }
 
         pending = null;
 
         save();
+
         send();
     };
 
-    // Personalización visual
+    // ======================================
+    // PERSONALIZACIÓN VISUAL
+    // ======================================
 
     for (const [id, k] of [
         ['tamano', 'size'],
         ['intensidad', 'wave'],
         ['velocidad', 'speed']
     ]) {
+
         $(id).oninput = () => {
+
             cfg[k] = Number($(id).value);
+
             send();
         };
     }
@@ -279,16 +381,20 @@ if (document.body.classList.contains('administracion')) {
         'intensidad',
         'velocidad'
     ]) {
+
         $(id).onchange = save;
     }
 
-    // Controles del cronómetro
+    // ======================================
+    // CONTROLES DEL CRONÓMETRO
+    // ======================================
 
     $('iniciar').onclick = () => {
 
         mode = 'country';
 
         if (!end && left > 0) {
+
             end = Date.now() + left;
         }
 
@@ -298,7 +404,12 @@ if (document.body.classList.contains('administracion')) {
     $('pausar').onclick = () => {
 
         if (end) {
-            left = Math.max(0, end - Date.now());
+
+            left = Math.max(
+                0,
+                end - Date.now()
+            );
+
             end = 0;
         }
 
@@ -306,26 +417,39 @@ if (document.body.classList.contains('administracion')) {
     };
 
     $('reiniciar').onclick = () => {
+
         reset();
+
         mode = 'country';
+
         send();
     };
 
-    // Bienvenida y clausura
+    // ======================================
+    // BIENVENIDA Y CLAUSURA
+    // ======================================
 
     $('bienvenida').onclick = () => {
+
         reset();
+
         mode = 'welcome';
+
         send();
     };
 
     $('clausura').onclick = () => {
+
         reset();
+
         mode = 'close';
+
         send();
     };
 
-    // Abrir ventana de proyección
+    // ======================================
+    // ABRIR PANTALLA DE PROYECCIÓN
+    // ======================================
 
     $('abrirProyeccion').onclick = () => {
 
@@ -336,10 +460,18 @@ if (document.body.classList.contains('administracion')) {
         );
 
         if (!popup) {
-            status('Permite las ventanas emergentes.');
+
+            status(
+                'Permite las ventanas emergentes.'
+            );
+
         } else {
+
             popup.focus();
-            status('Proyección abierta. Arrastra la ventana al proyector.');
+
+            status(
+                'Proyección abierta. Arrastra la ventana al proyector.'
+            );
         }
     };
 
@@ -349,25 +481,32 @@ if (document.body.classList.contains('administracion')) {
             e.source === popup &&
             e.data?.type === 'foro-ready'
         ) {
+
             send();
         }
     });
 
-    // Exportar configuración
+    // ======================================
+    // EXPORTAR CONFIGURACIÓN
+    // ======================================
 
     $('exportar').onclick = () => {
 
         const url = URL.createObjectURL(
             new Blob(
                 [JSON.stringify(cfg, null, 2)],
-                { type: 'application/json' }
+                {
+                    type: 'application/json'
+                }
             )
         );
 
         const a = document.createElement('a');
 
         a.href = url;
+
         a.download = 'configuracion-foro.json';
+
         a.click();
 
         setTimeout(
@@ -376,52 +515,79 @@ if (document.body.classList.contains('administracion')) {
         );
     };
 
-    // Importar configuración
+    // ======================================
+    // IMPORTAR CONFIGURACIÓN
+    // ======================================
 
     $('importar').onchange = async () => {
 
         try {
 
+            const archivo = $('importar').files[0];
+
+            if (!archivo) return;
+
             const c = JSON.parse(
-                await $('importar').files[0].text()
+                await archivo.text()
             );
 
             if (
                 !Array.isArray(c.countries) ||
+
                 c.countries.length !== 18 ||
+
                 !c.countries.every(x =>
+
                     typeof x.short === 'string' &&
+
                     typeof x.name === 'string' &&
+
                     typeof x.role === 'string' &&
+
                     typeof x.flag === 'string' &&
+
                     /^(banderas\/[a-z]{2}\.png$|data:image\/png;base64,)/.test(x.flag)
+
                 ) ||
+
                 !['size', 'wave', 'speed'].every(
                     k => Number.isFinite(c[k])
                 )
             ) {
+
                 throw Error();
             }
 
             cfg = c;
+
             index = 0;
 
             reset();
+
             options();
+
             save();
+
             send();
 
         } catch (e) {
-            status('Configuración inválida. No se realizaron cambios.');
+
+            status(
+                'Configuración inválida. No se realizaron cambios.'
+            );
         }
 
         $('importar').value = '';
     };
 
+    // Actualización automática
+
     setInterval(() => {
 
         if (end && Date.now() >= end) {
+
             left = 0;
+
             end = 0;
         }
 
@@ -434,7 +600,9 @@ if (document.body.classList.contains('administracion')) {
 
     }, 250);
 
+// ==========================================
 // PANTALLA DE PROYECCIÓN
+// ==========================================
 
 } else {
 
@@ -449,10 +617,14 @@ if (document.body.classList.contains('administracion')) {
     };
 
     let img = null;
+
     let src = '';
 
     const canvas = $('banderaAnimada');
+
     const ctx = canvas.getContext('2d');
+
+    // Aplicar información recibida
 
     function apply() {
 
@@ -461,6 +633,7 @@ if (document.body.classList.contains('administracion')) {
             ['pantallaDelegacion', 'country'],
             ['pantallaClausura', 'close']
         ]) {
+
             $(id).hidden = s.mode !== mode;
         }
 
@@ -472,11 +645,13 @@ if (document.body.classList.contains('administracion')) {
         $('cargoProyeccion').textContent =
             s.country.role;
 
-        canvas.style.width = s.size + 'vw';
+        canvas.style.width =
+            s.size + 'vw';
 
         if (src !== s.country.flag) {
 
             src = s.country.flag;
+
             img = null;
 
             const candidate = new Image();
@@ -487,6 +662,7 @@ if (document.body.classList.contains('administracion')) {
                     candidate.src ===
                     new URL(src, location.href).href
                 ) {
+
                     img = candidate;
                 }
             };
@@ -495,13 +671,17 @@ if (document.body.classList.contains('administracion')) {
         }
     }
 
+    // Recibir información del panel
+
     window.addEventListener('message', e => {
 
         if (
             e.source === window.opener &&
             e.data?.type === 'foro-state'
         ) {
+
             s = e.data.state;
+
             apply();
         }
     });
@@ -509,17 +689,24 @@ if (document.body.classList.contains('administracion')) {
     if (window.opener) {
 
         window.opener.postMessage({
+
             type: 'foro-ready'
+
         }, '*');
     }
 
-    // Actualización del cronómetro
+    // ======================================
+    // ACTUALIZACIÓN DEL CRONÓMETRO
+    // ======================================
 
     setInterval(() => {
 
         const n = remaining(s);
 
-        paintTime($('tiempoProyeccion'), n);
+        paintTime(
+            $('tiempoProyeccion'),
+            n
+        );
 
         $('progresoTiempo').style.width =
             (n / 120 * 100) + '%';
@@ -532,11 +719,15 @@ if (document.body.classList.contains('administracion')) {
                     : '#65c4d2';
 
         $('avisoTiempo').textContent =
-            n === 0 ? 'TIEMPO AGOTADO' : '';
+            n === 0
+                ? 'TIEMPO AGOTADO'
+                : '';
 
     }, 100);
 
-    // Animación de la bandera
+    // ======================================
+    // ANIMACIÓN DE LA BANDERA
+    // ======================================
 
     function draw(t) {
 
@@ -545,14 +736,22 @@ if (document.body.classList.contains('administracion')) {
         if (s.mode !== 'country') return;
 
         const w = canvas.width;
+
         const h = canvas.height;
 
-        ctx.clearRect(0, 0, w, h);
+        ctx.clearRect(
+            0,
+            0,
+            w,
+            h
+        );
 
         if (!img) {
 
             ctx.fillStyle = '#b9d4df';
+
             ctx.font = '32px Arial';
+
             ctx.textAlign = 'center';
 
             ctx.fillText(
@@ -570,9 +769,11 @@ if (document.body.classList.contains('administracion')) {
         );
 
         const fw = img.width * ratio;
+
         const fh = img.height * ratio;
 
         const ox = (w - fw) / 2;
+
         const oy = (h - fh) / 2;
 
         const a = s.wave / 100;
@@ -583,20 +784,31 @@ if (document.body.classList.contains('administracion')) {
         for (let x = 0; x < fw; x += 2) {
 
             const p = x / fw;
+
             const k = p * 0.8 + 0.2;
+
             const theta = p * 12 - phase;
 
             const dy =
-                Math.sin(theta) * h * 0.07 * a * k;
+                Math.sin(theta) *
+                h * 0.07 * a * k;
 
             const stretch =
-                1 + Math.cos(theta) * 0.09 * a * k;
+                1 +
+                Math.cos(theta) *
+                0.09 * a * k;
 
             const sh = fh * stretch;
 
-            const y = oy + dy + (fh - sh) / 2;
+            const y =
+                oy + dy + (fh - sh) / 2;
+
             const dx = ox + x;
-            const sw = Math.min(2, fw - x);
+
+            const sw = Math.min(
+                2,
+                fw - x
+            );
 
             ctx.drawImage(
                 img,
@@ -614,18 +826,25 @@ if (document.body.classList.contains('administracion')) {
                 Math.cos(theta) * a * 0.32;
 
             ctx.fillStyle = shade > 0
+
                 ? `rgba(255,255,255,${shade})`
+
                 : `rgba(0,0,0,${-shade})`;
 
             ctx.fillRect(
-                dx, y, sw + 0.4, sh
+                dx,
+                y,
+                sw + 0.4,
+                sh
             );
         }
     }
 
     requestAnimationFrame(draw);
 
-    // Pantalla completa mediante doble clic
+    // ======================================
+    // PANTALLA COMPLETA
+    // ======================================
 
     document.addEventListener('dblclick', () => {
 
