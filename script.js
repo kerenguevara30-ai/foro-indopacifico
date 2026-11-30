@@ -837,8 +837,7 @@ if (document.body.classList.contains('administracion')) {
         $('cargoProyeccion').textContent =
             s.country.role;
 
-        canvas.style.width =
-            s.size + 'vw';
+        canvas.style.width = '100%';
 
         if (src !== s.country.flag) {
 
@@ -982,10 +981,15 @@ if (document.body.classList.contains('administracion')) {
             return;
         }
 
-        const ratio = Math.min(
-            w * 0.92 / img.width,
-            h * 0.83 / img.height
-        );
+        const escala = Math.max(
+    0.45,
+    Math.min(1.15, Number(s.size) / 55)
+);
+
+const ratio = Math.min(
+    w * 0.86 / img.width,
+    h * 0.74 / img.height
+) * escala;
 
         const fw = img.width * ratio;
 
