@@ -778,3 +778,13 @@ button:disabled {
     background: #24495e;
     color: white;
 }
+/* CONTROL DEL TAMAÑO DE LA BANDERA */
+
+.proyeccion #banderaAnimada {
+    width: 100%;
+    height: 100%;
+    max-width: 90vw;
+    max-height: 100%;
+    object-fit: contain;
+    flex-shrink: 0;
+}
