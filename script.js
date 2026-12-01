@@ -8,24 +8,24 @@ const $ = id => document.getElementById(id);
 // ==========================================
 
 const lista = [
-    ['Tailandia', 'Reino de Tailandia', 'th'],
+    ['Australia', 'Mancomunidad de Australia', 'au'],
+    ['Bután', 'Reino de Bután', 'bt'],
+    ['China', 'República Popular China', 'cn'],
+    ['Corea del Sur', 'República de Corea', 'kr'],
+    ['Fiji', 'República de Fiyi', 'fj'],
+    ['Filipinas', 'República de Filipinas', 'ph'],
     ['India', 'República de la India', 'in'],
+    ['Indonesia', 'República de Indonesia', 'id'],
+    ['Islas Marshall', 'República de las Islas Marshall', 'mh'],
+    ['Japón', 'Japón', 'jp'],
     ['Nueva Zelanda', 'Nueva Zelanda', 'nz'],
     ['Palaos', 'República de Palaos', 'pw'],
-    ['China', 'República Popular China', 'cn'],
-    ['Sri Lanka', 'República Democrática Socialista de Sri Lanka', 'lk'],
-    ['Taiwán', 'Taiwán', 'tw'],
-    ['Corea del Sur', 'República de Corea', 'kr'],
-    ['Singapur', 'República de Singapur', 'sg'],
-    ['Australia', 'Mancomunidad de Australia', 'au'],
-    ['Filipinas', 'República de Filipinas', 'ph'],
-    ['Samoa', 'Estado Independiente de Samoa', 'ws'],
-    ['Bután', 'Reino de Bután', 'bt'],
-    ['Indonesia', 'República de Indonesia', 'id'],
-    ['Fiyi', 'República de Fiyi', 'fj'],
     ['Papúa Nueva Guinea', 'Estado Independiente de Papúa Nueva Guinea', 'pg'],
-    ['Japón', 'Japón', 'jp'],
-    ['Islas Marshall', 'República de las Islas Marshall', 'mh']
+    ['Samoa', 'Estado Independiente de Samoa', 'ws'],
+    ['Singapur', 'República de Singapur', 'sg'],
+    ['Sri Lanka', 'República Democrática Socialista de Sri Lanka', 'lk'],
+    ['Tailandia', 'Reino de Tailandia', 'th'],
+    ['Taiwán', 'Taiwán', 'tw']
 ];
 
 // ==========================================
