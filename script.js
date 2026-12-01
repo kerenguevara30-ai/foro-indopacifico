@@ -40,7 +40,7 @@ const cargos = {
     cn: 'Ministra de Asuntos Exteriores - Getsemani Visuete',
     lk: 'Embajadora- Sara Guerra',
     tw: 'Ministro de Relaciones Exteriores - Marvin Rivera',
-    kr: 'Ministra de suntos Exteriores - Ana Velásquez',
+    kr: 'Ministra de Asuntos Exteriores - Ana Velásquez',
     sg: 'Ministra de Asuntos Exteriores - Keren Guevara',
     au: 'Ministra de Asuntos Exteriores - Yaxaira Romero ',
     ph: 'Secretario de Relaciones Exteriores - Ubaldo Ábrego',
