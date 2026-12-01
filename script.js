@@ -57,7 +57,7 @@ const cargos = {
 // ALMACENAMIENTO
 // ==========================================
 
-const STORAGE_KEY = 'foro-config-v2';
+const STORAGE_KEY = 'foro-config-v3';
 
 const DURACION_PREDETERMINADA = 120;
 
