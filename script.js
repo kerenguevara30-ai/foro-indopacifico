@@ -141,7 +141,7 @@ if (document.body.classList.contains('administracion')) {
 
             cfg = {
                 ...defaults(),
-                ...JSON.parse(saved)
+                ...JSON.parse(saved),
                 countries: defaults().countries
             };
         }
