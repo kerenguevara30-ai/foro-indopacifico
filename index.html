@@ -16,6 +16,35 @@
 </header>
 
     <main class="panel">
+        <section class="tarjeta" id="accesoRemoto">
+
+    <h2>Control remoto</h2>
+
+    <p id="estadoRemoto" role="status">
+        Modo local
+    </p>
+
+    <div id="formularioRemoto">
+
+        <label for="correoRemoto">Correo electrónico</label>
+        <input id="correoRemoto" type="email"
+               autocomplete="username">
+
+        <label for="claveRemota">Contraseña</label>
+        <input id="claveRemota" type="password"
+               autocomplete="current-password">
+
+        <button id="conectarRemoto">
+            Conectar control remoto
+        </button>
+
+    </div>
+
+    <button id="desconectarRemoto" hidden>
+        Desconectar control remoto
+    </button>
+
+</section>
 
         <section class="tarjeta">
             <h2>Control de delegaciones</h2>
@@ -73,7 +102,6 @@
         <button data-minutos="2">2 min</button>
         <button data-minutos="3">3 min</button>
         <button data-minutos="5">5 min</button>
-        <button data-minutos="0.5">30 seg</button>
     </div>
 
 </div>
@@ -83,6 +111,9 @@
                 <button id="pausar">Pausar</button>
                 <button id="reiniciar">Reiniciar</button>
             </div>
+            <button id="prorroga" style="background: #b8860b; color: white;">
+    Conceder prórroga de 30 segundos
+</button>
 
             <div class="controles">
                 <button id="anterior">Anterior país</button>
@@ -128,7 +159,7 @@
 
     </main>
 
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=9"></script>
 
 </body>
 </html>
