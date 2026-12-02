@@ -44,6 +44,34 @@
 
             <div id="cronometro">02:00</div>
 
+            <div class="configuracion-tiempo">
+
+    <div class="campos-tiempo">
+        <div>
+            <label for="minutos">Minutos</label>
+            <input id="minutos" type="number"
+                   min="0" max="99" value="2">
+        </div>
+
+        <div>
+            <label for="segundos">Segundos</label>
+            <input id="segundos" type="number"
+                   min="0" max="59" value="0">
+        </div>
+    </div>
+
+    <button id="aplicarTiempo">Aplicar tiempo</button>
+
+    <div class="tiempos-rapidos">
+        <button data-minutos="0.5">30 seg</button>
+        <button data-minutos="1">1 min</button>
+        <button data-minutos="2">2 min</button>
+        <button data-minutos="3">3 min</button>
+        <button data-minutos="5">5 min</button>
+    </div>
+
+</div>
+
             <div class="controles">
                 <button id="iniciar">Iniciar</button>
                 <button id="pausar">Pausar</button>
