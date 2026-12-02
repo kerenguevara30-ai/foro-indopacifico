@@ -1050,6 +1050,60 @@ if ($('prorroga')) {
         }, '*');
     }
 
+// RECEPCIÓN REMOTA DESDE FIREBASE
+
+if (
+    location.protocol === 'https:' &&
+    !window.opener
+) {
+
+    import('./firebase.js')
+        .then(modulo => {
+
+            let cancelarRecepcion = null;
+
+            modulo.observarSesion(usuario => {
+
+                if (cancelarRecepcion) {
+                    cancelarRecepcion();
+                    cancelarRecepcion = null;
+                }
+
+                if (usuario) {
+
+                    cancelarRecepcion =
+                        modulo.recibirEstado(estado => {
+
+                            if (!estado || !estado.country) {
+                                return;
+                            }
+
+                            s = estado;
+
+                            s.duration =
+                                validarDuracion(s.duration);
+
+                            apply();
+
+                            actualizarCronometroProyeccion();
+
+                        }, error => {
+                            console.error(
+                                'Error de recepción:',
+                                error
+                            );
+                        });
+                }
+            });
+        })
+        .catch(error => {
+            console.error(
+                'Error de conexión remota:',
+                error
+            );
+        });
+}
+    
     // ======================================
     // ACTUALIZACIÓN DEL CRONÓMETRO
     // ======================================
