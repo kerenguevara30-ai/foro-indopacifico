@@ -156,6 +156,7 @@ if (document.body.classList.contains('administracion')) {
     let end = 0;
     let popup = null;
     let pending = null;
+    let prorrogaActiva = false;
 
     const status = t => $('estado').textContent = t;
 
@@ -196,7 +197,8 @@ if (document.body.classList.contains('administracion')) {
             size: cfg.size,
             wave: cfg.wave,
             speed: cfg.speed,
-            duration: cfg.duration,
+            duration: prorrogaActiva ? 30 : cfg.duration,
+prorroga: prorrogaActiva,
             left,
             end
         };
@@ -230,15 +232,17 @@ if (document.body.classList.contains('administracion')) {
 
     function reset() {
 
-        left = cfg.duration * 1000;
+    prorrogaActiva = false;
 
-        end = 0;
+    left = cfg.duration * 1000;
 
-        paintTime(
-            $('cronometro'),
-            cfg.duration
-        );
-    }
+    end = 0;
+
+    paintTime(
+        $('cronometro'),
+        cfg.duration
+    );
+}
 
     // ======================================
     // CARGAR INFORMACIÓN DEL PAÍS
@@ -606,6 +610,38 @@ if (document.body.classList.contains('administracion')) {
         send();
     };
 
+    // PRÓRROGA DE 30 SEGUNDOS
+
+if ($('prorroga')) {
+
+    $('prorroga').onclick = () => {
+
+        if (remaining(state()) > 0) {
+            status('La prórroga se concede al finalizar el tiempo reglamentario.');
+            return;
+        }
+
+        if (prorrogaActiva) {
+            status('Esta delegación ya utilizó su prórroga.');
+            return;
+        }
+
+        prorrogaActiva = true;
+
+        mode = 'country';
+
+        left = 30000;
+
+        end = Date.now() + left;
+
+        paintTime($('cronometro'), 30);
+
+        status('Prórroga de 30 segundos concedida.');
+
+        send();
+    };
+}
+
     // ======================================
     // BIENVENIDA Y CLAUSURA
     // ======================================
@@ -932,9 +968,11 @@ if (document.body.classList.contains('administracion')) {
                     : '#65c4d2';
 
         $('avisoTiempo').textContent =
-            n === 0
-                ? 'TIEMPO AGOTADO'
-                : '';
+    n === 0
+        ? 'TIEMPO AGOTADO'
+        : s.prorroga
+            ? 'TIEMPO DE PRÓRROGA'
+            : '';
     }
 
     setInterval(
