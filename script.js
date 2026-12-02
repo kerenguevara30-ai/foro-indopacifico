@@ -174,6 +174,7 @@ if (document.body.classList.contains('administracion')) {
     // AUTENTICACIÓN DEL CONTROL REMOTO
 
 let remotoActivo = false;
+    let ultimoEstadoRemoto = '';
 
 if ($('conectarRemoto')) {
 
@@ -294,23 +295,52 @@ prorroga: prorrogaActiva,
     // COMUNICACIÓN CON LA PROYECCIÓN
     // ======================================
 
-    function send() {
+    
+function send() {
 
-        if (popup && !popup.closed) {
+    const estadoActual = state();
 
-            try {
+    // COMUNICACIÓN LOCAL
 
-                popup.postMessage({
-                    type: 'foro-state',
-                    state: state()
-                }, '*');
+    if (popup && !popup.closed) {
 
-            } catch (e) {
+        try {
 
-                status('Vuelve a abrir la proyección.');
-            }
+            popup.postMessage({
+                type: 'foro-state',
+                state: estadoActual
+            }, '*');
+
+        } catch (e) {
+
+            status('Vuelve a abrir la proyección.');
         }
     }
+
+    // COMUNICACIÓN REMOTA CON FIREBASE
+
+    if (remotoActivo && firebaseRemoto) {
+
+        const datos = JSON.stringify(estadoActual);
+
+        if (datos !== ultimoEstadoRemoto) {
+
+            ultimoEstadoRemoto = datos;
+
+            firebaseRemoto.enviarEstado(estadoActual)
+                .catch(error => {
+
+                    ultimoEstadoRemoto = '';
+
+                    $('estadoRemoto').textContent =
+                        'Error de sincronización';
+
+                    console.error(error);
+                });
+        }
+    }
+}
+
 
     // ======================================
     // REINICIAR TIEMPO
