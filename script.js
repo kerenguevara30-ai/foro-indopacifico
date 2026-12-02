@@ -1,6 +1,22 @@
 
 'use strict';
 
+let firebaseRemoto = null;
+
+if (location.protocol === 'https:') {
+
+    import('./firebase.js')
+        .then(modulo => {
+            firebaseRemoto = modulo;
+        })
+        .catch(error => {
+            console.warn(
+                'Firebase no disponible. Modo local.',
+                error
+            );
+        });
+}
+
 const $ = id => document.getElementById(id);
 
 // ==========================================
@@ -550,17 +566,20 @@ prorroga: prorrogaActiva,
     // ======================================
 
     document.querySelectorAll('[data-minutos]')
-        .forEach(boton => {
+    .forEach(boton => {
 
-            boton.onclick = () => {
+        boton.onclick = () => {
 
-                aplicarDuracion(
-                    Number(boton.dataset.minutos),
-                    0
-                );
-            };
-        });
+            const total = Math.round(
+                Number(boton.dataset.minutos) * 60
+            );
 
+            aplicarDuracion(
+                Math.floor(total / 60),
+                total % 60
+            );
+        };
+    });
     actualizarCamposTiempo();
 
     reset();
