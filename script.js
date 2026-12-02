@@ -171,6 +171,76 @@ if (document.body.classList.contains('administracion')) {
     let left = cfg.duration * 1000;
     let end = 0;
     let popup = null;
+    // AUTENTICACIÓN DEL CONTROL REMOTO
+
+let remotoActivo = false;
+
+if ($('conectarRemoto')) {
+
+    $('conectarRemoto').onclick = async () => {
+
+        if (!firebaseRemoto) {
+            $('estadoRemoto').textContent =
+                'Firebase no disponible. Verifica tu conexión.';
+            return;
+        }
+
+        const correo = $('correoRemoto').value.trim();
+        const clave = $('claveRemota').value;
+
+        if (!correo || !clave) {
+            $('estadoRemoto').textContent =
+                'Introduce tu correo y contraseña.';
+            return;
+        }
+
+        try {
+
+            $('estadoRemoto').textContent =
+                'Conectando...';
+
+            await firebaseRemoto.iniciarSesion(
+                correo,
+                clave
+            );
+
+            remotoActivo = true;
+
+            $('claveRemota').value = '';
+
+            $('formularioRemoto').hidden = true;
+            $('desconectarRemoto').hidden = false;
+
+            $('estadoRemoto').textContent =
+                'Control remoto conectado';
+
+            $('estadoRemoto').style.color = '#65d6a5';
+
+        } catch (error) {
+
+            $('estadoRemoto').textContent =
+                'No se pudo iniciar sesión. Verifica tus datos.';
+
+            $('estadoRemoto').style.color = '#ff5555';
+
+            console.error(error);
+        }
+    };
+
+    $('desconectarRemoto').onclick = async () => {
+
+        remotoActivo = false;
+
+        await firebaseRemoto.cerrarSesion();
+
+        $('formularioRemoto').hidden = false;
+        $('desconectarRemoto').hidden = true;
+
+        $('estadoRemoto').textContent = 'Modo local';
+
+        $('estadoRemoto').style.color = '';
+    };
+}
     let pending = null;
     let prorrogaActiva = false;
 
