@@ -206,6 +206,8 @@ if ($('conectarRemoto')) {
             );
 
             remotoActivo = true;
+            ultimoEstadoRemoto = '';
+send();
 
             $('claveRemota').value = '';
 
